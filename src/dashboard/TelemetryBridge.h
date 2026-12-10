@@ -8,6 +8,7 @@ class TelemetryBridge : public QObject
 {
 	Q_OBJECT
 		Q_PROPERTY(double speed READ speed NOTIFY speedChanged)
+		Q_PROPERTY(bool publisherAlive READ publisherAlive NOTIFY publisherAliveChanged)
 
 public:
 	double speed() const { return m_speed; }
@@ -15,6 +16,14 @@ public:
 		if (m_speed != value) {
 			m_speed = value;
 			emit speedChanged();
+		}
+	}
+
+	bool publisherAlive() const { return m_publisherAlive; }
+	void setPublisherAlive(bool value) {
+		if (m_publisherAlive != value) {
+			m_publisherAlive = value;
+			emit publisherAliveChanged();
 		}
 	}
 
@@ -27,9 +36,11 @@ public:
 
 signals:
 	void speedChanged();
+	void publisherAliveChanged();
 
 private:
 	double m_speed = 0.0;
+	bool m_publisherAlive = false;
 	dds::domain::DomainParticipant m_participant{ 0 };
 	dds::topic::Topic<Telemetry::VehicleState> m_topic{ m_participant, "VehicleState_Msg" };
 	dds::sub::Subscriber m_subscriber{ m_participant };
@@ -44,5 +55,6 @@ private:
 				setSpeed(s.data().speed());
 			}
 		}
+		setPublisherAlive(m_reader.liveliness_changed_status().alive_count() > 0);
 	}
 };
