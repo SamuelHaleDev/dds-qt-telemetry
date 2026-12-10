@@ -17,9 +17,14 @@ int main()
 		dds::pub::Publisher publisher(participant);
 		dds::pub::DataWriter<Telemetry::VehicleState> writer(publisher, topic);
 
+		double speed = 50.0;
+
 		while (true) {
 			Telemetry::VehicleState sample;
-			sample.speed(50.0);
+			
+			speed = speed + 1 > 120 ? 0.0 : speed + 1; // Reset speed to 0 if it exceeds 120
+
+			sample.speed(speed);
 			sample.steeringAngle(10.0); 
 			sample.assistMode(1);
 
@@ -28,7 +33,7 @@ int main()
 				<< ", steeringAngle=" << sample.steeringAngle()
 				<< ", assistMode=" << sample.assistMode() << std::endl;
 
-			std::this_thread::sleep_for(std::chrono::seconds(1));
+			std::this_thread::sleep_for(std::chrono::milliseconds(100));
 		}
 
 		return 0;
