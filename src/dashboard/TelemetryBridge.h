@@ -39,12 +39,20 @@ signals:
 	void publisherAliveChanged();
 
 private:
+	static dds::sub::qos::DataReaderQos readerQos(const dds::sub::Subscriber& subscriber)
+	{
+		dds::sub::qos::DataReaderQos qos = subscriber.default_datareader_qos();
+		qos << dds::core::policy::Liveliness::Automatic(dds::core::Duration::from_secs(1));
+		return qos;
+	}
+
+
 	double m_speed = 0.0;
 	bool m_publisherAlive = false;
 	dds::domain::DomainParticipant m_participant{ 0 };
 	dds::topic::Topic<Telemetry::VehicleState> m_topic{ m_participant, "VehicleState_Msg" };
 	dds::sub::Subscriber m_subscriber{ m_participant };
-	dds::sub::DataReader<Telemetry::VehicleState> m_reader{ m_subscriber, m_topic };
+	dds::sub::DataReader<Telemetry::VehicleState> m_reader{ m_subscriber, m_topic, readerQos(m_subscriber) };
 	QTimer m_timer;
 
 	void poll()

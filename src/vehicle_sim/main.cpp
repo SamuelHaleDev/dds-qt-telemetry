@@ -15,7 +15,9 @@ int main()
 		dds::topic::Topic<Telemetry::VehicleState> topic(participant, "VehicleState_Msg");
 
 		dds::pub::Publisher publisher(participant);
-		dds::pub::DataWriter<Telemetry::VehicleState> writer(publisher, topic);
+		dds::pub::qos::DataWriterQos qos = publisher.default_datawriter_qos();
+		qos << dds::core::policy::Liveliness::Automatic(dds::core::Duration::from_secs(1));
+		dds::pub::DataWriter<Telemetry::VehicleState> writer(publisher, topic, qos);
 
 		double speed = 50.0;
 
