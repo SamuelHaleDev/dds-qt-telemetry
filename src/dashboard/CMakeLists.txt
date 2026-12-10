@@ -1,4 +1,4 @@
-qt_add_executable(dashboard main.cpp)
+qt_add_executable(dashboard main.cpp TelemetryBridge.h)
 
 qt_add_qml_module(dashboard
     URI Dashboard

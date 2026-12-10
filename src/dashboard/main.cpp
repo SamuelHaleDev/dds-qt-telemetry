@@ -9,6 +9,8 @@
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include "TelemetryBridge.h"
 
 int main(int argc, char *argv[])
 {
@@ -17,6 +19,9 @@ int main(int argc, char *argv[])
     QQmlApplicationEngine engine;
     QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
                      &app, [] { QCoreApplication::exit(1); }, Qt::QueuedConnection);
+	TelemetryBridge bridge;
+    bridge.setSpeed(0.0); // Initialize speed to 0.0
+    engine.rootContext()->setContextProperty("telemetry", &bridge);
     engine.loadFromModule("Dashboard", "Main");
 
     return app.exec();

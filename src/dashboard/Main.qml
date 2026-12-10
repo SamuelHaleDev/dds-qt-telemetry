@@ -10,7 +10,7 @@ Window {
 
     Text {
         anchors.centerIn: parent
-        text: "No data yet"
+        text: "Speed: " + telemetry.speed
         font.pixelSize: 24
     }
 }
