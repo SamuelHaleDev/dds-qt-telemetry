@@ -19,5 +19,15 @@ Window {
             text: telemetry.publisherAlive ? "Publisher: alive" : "Publisher: lost"
             font.pixelSize: 24
         }
+
+        Text {
+            text: "Steering Angle: " + telemetry.steeringAngle
+            font.pixelSize: 24
+        }
+
+        Text {
+            text: "Assist Mode: " + telemetry.assistMode
+            font.pixelSize: 24
+        }
     }
 }

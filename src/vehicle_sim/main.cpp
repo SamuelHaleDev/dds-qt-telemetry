@@ -20,15 +20,19 @@ int main()
 		dds::pub::DataWriter<Telemetry::VehicleState> writer(publisher, topic, qos);
 
 		double speed = 50.0;
+		double steeringAngle = 60.0;
+		long assistMode = 1;
 
 		while (true) {
 			Telemetry::VehicleState sample;
 			
 			speed = speed + 1 > 120 ? 0.0 : speed + 1; // Reset speed to 0 if it exceeds 120
+			steeringAngle = steeringAngle + 1 > 80 ? 60.0 : steeringAngle + 1; // Reset steering angle to 60 if it exceeds 80
+			assistMode = assistMode + 1 > 3 ? 1 : assistMode + 1; // Cycle assist mode between 1 and 3
 
 			sample.speed(speed);
-			sample.steeringAngle(10.0); 
-			sample.assistMode(1);
+			sample.steeringAngle(steeringAngle); 
+			sample.assistMode(assistMode);
 
 			writer.write(sample);
 			std::cout << "Published VehicleState: speed=" << sample.speed()
