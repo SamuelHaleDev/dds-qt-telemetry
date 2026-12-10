@@ -1,13 +1,11 @@
 // Topic types for the telemetry bus.
-//
-// TODO: replace the placeholder with the real VehicleState struct
-// (for example speed, steering angle, assist mode). Things to decide:
-//   - which IDL type each field needs (double, long, an enum, ...)
-//   - whether the topic needs a key (@key), and what a key means in DDS
+
 module Telemetry
 {
   struct VehicleState
   {
-    long placeholder;
+    double speed;
+    double steeringAngle;
+    long assistMode;
   };
 };
