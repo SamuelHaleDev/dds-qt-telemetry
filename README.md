@@ -6,13 +6,19 @@ I'm building this to learn two things I haven't used at work: DDS (brokerless pu
 
 ## Status
 
-Work in progress. The build setup is in place and both programs compile as stubs. The topic type, the publisher, and the dashboard's DDS bridge are still to be written.
+Working end to end. `vehicle_sim` publishes a `VehicleState` sample ten times a second, and `dashboard` shows speed, steering angle and assist mode as they arrive.
 
-- [ ] `VehicleState` topic type in IDL
-- [ ] `vehicle_sim` publishes simulated speed, steering and assist mode
-- [ ] `dashboard` shows the values live
-- [ ] Liveliness: dashboard notices when the publisher dies
+- [x] `VehicleState` topic type in IDL
+- [x] `vehicle_sim` publishes simulated speed, steering and assist mode
+- [x] `dashboard` shows the values live
+- [x] Liveliness: dashboard notices when the publisher dies
 - [ ] Reliable vs best-effort comparison
+
+## How it works
+
+- The dashboard's `TelemetryBridge` class owns the DDS reader and exposes each value to QML as a `Q_PROPERTY` with a change signal.
+- Samples arrive in a DDS listener callback, which runs on a DDS thread. The callback emits a Qt signal over a queued connection, so the values are applied on the GUI thread.
+- Both sides set a one-second liveliness QoS. With the default settings the dashboard took about ten seconds to notice a killed publisher; with this setting it shows "Publisher: lost" in about one.
 
 ## Layout
 
